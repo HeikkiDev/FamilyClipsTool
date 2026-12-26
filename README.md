@@ -66,3 +66,7 @@ En `programa/escenas.py`. El principal es `PARECIDO`: ahora .38. Más bajo (.33)
 | `Familias/<nombre>/` | `videos`, `caras`, `clips`, `QUITAR.txt`, `RECORTAR.txt`; el análisis guardado, en `.analisis` |
 
 Los vídeos, las caras, los clips y los modelos no se guardan en el repositorio: `.gitignore` los deja fuera.
+
+## Licencia
+
+El código tiene licencia [MIT](LICENSE). Los modelos de caras (InsightFace buffalo_l) se descargan aparte y son solo para uso no comercial.
