@@ -1,0 +1,6 @@
+# Lo personal y lo pesado no se sube
+/Familias/
+/modelos/
+/.venv/
+__pycache__/
+.DS_Store
