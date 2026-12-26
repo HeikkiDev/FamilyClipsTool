@@ -2,6 +2,8 @@
 
 Busca en vídeos familiares los momentos en que salen las personas que tú elijas, los guarda como clips y te deja revisarlos rápido: quitar, recortar o dejar. Todo ocurre en este Mac; no se sube nada a internet.
 
+![Revisar los clips: quitar, recortar o pasar al siguiente](capturas/revisar.jpg)
+
 ## Instalar
 
 Solo para Mac (usa la aceleración de vídeo y el reconocimiento por hardware de macOS).
@@ -22,6 +24,12 @@ La primera vez, `Abrir.command` ofrece descargar los modelos de caras (289 MB) y
 7. **Aplicar cambios**. Los clips quitados y la versión entera de los recortados van a la Papelera.
 
 Los vídeos originales solo se leen: nunca se modifican ni se borran.
+
+Mientras busca, ya puedes ir revisando los clips que van saliendo:
+
+![Los clips aparecen en la lista mientras se crean](capturas/buscar.jpg)
+
+<sub>Capturas de demostración: caras pixeladas y nombres inventados. El programa no pixela los vídeos.</sub>
 
 ## Consejos para las caras
 
