@@ -51,6 +51,40 @@ Y para trozos que no quieres que saque nunca (por ejemplo, niños en el baño), 
 
 El programa no distingue qué escenas son delicadas: si no lo pones en `SALTAR.txt`, puede sacarlas y te tocará quitarlas al revisar.
 
+## Montar la película
+
+El programa llega hasta los clips revisados. Son archivos `.mp4` normales, así que puedes montarlos como quieras: en iMovie, DaVinci Resolve, Final Cut, CapCut… o con ffmpeg, que ya tienes instalado.
+
+Van numerados, así que por nombre salen en el orden de las cintas. Para cambiar el orden, reordena las líneas de `lista.txt` antes del último comando.
+
+**Si todos los clips vienen del mismo tipo de cinta**, se unen en segundos y sin perder calidad:
+
+```bash
+cd "Familias/Mi familia/clips"
+ls *.mp4 | sed "s/'/'\\\\''/g; s/.*/file '&'/" > lista.txt
+ffmpeg -f concat -safe 0 -i lista.txt -c copy ../../pelicula.mp4
+```
+
+**Si mezclas cintas con vídeos de móvil** u otros formatos, iguálalos primero a 1080p (con franjas negras donde haga falta) y luego únelos:
+
+```bash
+cd "Familias/Mi familia/clips"
+mkdir -p ../iguales
+for f in *.mp4; do
+  if [ -n "$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$f")" ]; then a=0; else a=1; fi
+  ffmpeg -nostdin -v error -y -i "$f" -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v:0 -map ${a}:a:0 -shortest \
+    -vf "scale=iw*sar:ih,scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:-1:-1,setsar=1,fps=50,format=yuv420p" \
+    -c:v h264_videotoolbox -b:v 15M -video_track_timescale 12800 -c:a aac -b:a 256k -ar 48000 -ac 2 "../iguales/$f"
+done
+cd ../iguales
+ls *.mp4 | sed "s/'/'\\\\''/g; s/.*/file '&'/" > lista.txt
+ffmpeg -f concat -safe 0 -i lista.txt -c copy ../../pelicula.mp4
+```
+
+La película queda en `Familias/pelicula.mp4`. Si ffmpeg avisa de algún «Non-monotonic DTS», no pasa nada: es un ajuste de milésimas en una unión.
+
+Con ffmpeg también se pueden añadir transiciones (filtro `xfade`), música de fondo (`amix`) o títulos. Si no te apetece pelearte con los comandos, pídeselo a un asistente de IA como Claude Code.
+
 ## Si llegan más vídeos o más caras
 
 Añádelos a la misma carpeta y pulsa **Buscar clips**. Solo saca lo nuevo: no repite clips ni devuelve los que quitaste.
