@@ -1,4 +1,4 @@
-# Clips familiares
+# Clips familiares - Avergüenza a tu familia sacando los mejores momentos de VHS digitalizados!
 
 Busca en vídeos familiares los momentos en que salen las personas que tú elijas, los guarda como clips y te deja revisarlos rápido: quitar, recortar o dejar. Todo ocurre en este Mac; no se sube nada a internet.
 
