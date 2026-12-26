@@ -2,6 +2,8 @@
 
 Busca en vídeos familiares los momentos en que salen las personas que tú elijas, los guarda como clips y te deja revisarlos rápido: quitar, recortar o dejar. Todo ocurre en este Mac; no se sube nada a internet.
 
+Nació para sacar lo mejor de un montón de cintas VHS digitalizadas: de unas 10 horas de vídeo salieron 165 clips para una película familiar de media hora.
+
 ![Revisar los clips: quitar, recortar o pasar al siguiente](capturas/revisar.jpg)
 
 ## Instalar
